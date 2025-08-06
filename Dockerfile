@@ -14,11 +14,11 @@ RUN apt-get update && \
     && rm -rf /var/lib/apt/lists/*
 
 # ----------- Install Python deps -------------------------------------------
-COPY backend/requirements.txt .
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # ----------- Copy application code & model ---------------------------------
-COPY backend/ .
+COPY . .
 
 EXPOSE 8000
 
